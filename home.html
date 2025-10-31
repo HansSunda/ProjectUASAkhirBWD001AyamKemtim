@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ayam Penyet Kemang Timur</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts: Poppins + Playfair Display (untuk tulisan tangan) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style-home.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-danger" href="about.html">
+      <img src="assets/logoayampolos.png" alt="Logo" width="40" class="me-2"> AYAM PENYET
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="home.html">HOME</a></li>
+        <li class="nav-item"><a class="nav-link" href="menu.html">MENU</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">ABOUT US</a></li>
+        <li class="nav-item">
+          <a class="nav-link position-relative" href="cart.html">
+            KERANJANG
+            <span id="cart-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.65rem; display: none;">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="container py-5">
+      <div class="row align-items-center g-5">
+
+        <!-- Logo & Lokasi -->
+        <div class="col-12 text-start mb-4">
+          <div class="logo-text d-inline-block">
+            <h1 class="fw-bold text-dark mb-0">AYAM PENYET</h1>
+            <p class="text-muted small mb-0">KEMANG TIMUR</p>
+          </div>
+        </div>
+
+        <!-- Gambar Makanan (Kiri) -->
+        <div class="col-lg-6 text-center">
+          <div class="food-plate position-relative">
+            <img src="assets/ayam penyet.jpg" alt="Ayam Penyet" class="img-fluid shadow-lg">
+            <!-- Efek sambal terbang (opsional dekorasi) -->
+            <img src="assets/sambal merah.jpg" class="sambal-fly" alt="Sambal">
+          </div>
+        </div>
+
+        <!-- Teks Deskripsi (Kanan) -->
+        <div class="col-lg-6">
+          <div class="featured-text">
+            <p class="text-uppercase small text-danger fw-semibold">- FEATURED</p>
+            <h2 class="display-3 fw-bold text-dark mb-3">
+              AYAM <span class="text-danger">PENYET</span><br>
+              <span class="handwriting">Kemang Timur.</span>
+            </h2>
+            <p class="lead text-muted">
+              Ayam gorengnya empuk, sambalnya mantap! Bisa pilih sambal cabe ijo yang segar atau cabe merah yang pedasnya nampol. Disajikan dengan nasi hangat dan lalapan segar.
+            </p>
+            <!-- Tombol Order Now -->
+            <a href="menu.html" class="btn btn-danger btn-lg mt-3 fw-semibold shadow-sm">
+              ORDER NOW!
+            </a>
+          </div>  
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+ <!-- FOOTER - Taruh di akhir <body> semua halaman -->
+<footer class="bg-dark text-white py-5 mt-5">
+  <div class="container">
+    <div class="row g-4">
+      
+      <!-- LOGO & ALAMAT -->
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center mb-3">
+          <img src="assets/logoayampolos.png" alt="Logo" width="40" class="me-2">
+          <h5 class="fw-bold mb-0">AYAM PENYET</h5>
+        </div>
+        <p class="small text-white-50 mb-2">
+          Jl. Kemang Timur No. 5, Jakarta Selatan
+        </p>
+        <p class="small text-white-50 mb-0">
+          Buka: 10:00 - 22:00 WIB
+        </p>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div class="col-lg-2 col-md-6">
+        <h6 class="fw-bold mb-3">MENU</h6>
+        <ul class="list-unstyled small">
+          <li><a href="home.html" class="text-white-50 text-decoration-none hover-text-white">Home</a></li>
+          <li><a href="menu.html" class="text-white-50 text-decoration-none hover-text-white">Menu</a></li>
+          <li><a href="about.html" class="text-white-50 text-decoration-none hover-text-white">About Us</a></li>
+          <li><a href="cart.html" class="text-white-50 text-decoration-none hover-text-white">Keranjang</a></li>
+        </ul>
+      </div>
+
+      <!-- KONTAK -->
+      <div class="col-lg-3 col-md-6">
+        <h6 class="fw-bold mb-3">HUBUNGI KAMI</h6>
+        <p class="small mb-1">
+          <i class="bi bi-telephone-fill me-2"></i> 0812-8763-0751
+        </p>
+        <p class="small mb-1">
+          <i class="bi bi-envelope-fill me-2"></i> ayampenyetkemangtimur@gmail.com
+        </p>
+        <div class="d-flex gap-3 mt-3">
+          <a href="#" class="text-white fs-5 hover-scale"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-white fs-5 hover-scale"><i class="bi bi-facebook"></i></a>
+          <a href="https://wa.me/6289687897055" class="text-white fs-5 hover-scale"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- MAPS -->
+      <div class="col-lg-3">
+        <h6 class="fw-bold mb-3">LOKASI</h6>
+        <div class="ratio ratio-16x9">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.121!2d106.811!3d-6.255!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTUnMTguMCJTIDEwNsKwNDgnNDIuNiJF!5e0!3m2!1sen!2sid!4v1234567890" 
+            style="border:0; border-radius: 8px;" 
+            allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-4 border-secondary">
+
+    <!-- COPYRIGHT + CREDIT -->
+    <div class="text-center small">
+      <p class="mb-0 text-white-50">
+        © 2025 Ayam Penyet Kemang Timur. All rights reserved.
+      </p>
+      <p class="mb-0 text-white-50 mt-1">
+        <strong>Web Created By:</strong> 
+        Aguini • Aldhie • Hanif • Jiane • Mazaya • Kintharasya
+      </p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

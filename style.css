@@ -1,0 +1,183 @@
+/* Nav Active State */
+nav a.active,
+nav a:hover {
+  color: #e63946 !important;
+}
+
+/* LIVE SEARCH DROPDOWN */
+#search-dropdown {
+  border: 1px solid #ddd;
+}
+#search-dropdown a:hover {
+  background: #f8f9fa !important;
+}
+#search-dropdown .hover-bg-light:hover {
+  background: #f1f3f5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #search-input {
+    max-width: 140px !important;
+    font-size: 0.85rem;
+  }
+  #search-dropdown {
+    font-size: 0.9rem;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #fafafa;
+  color: #333;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ====================== NAVBAR (SEMUA HALAMAN) ====================== */
+.navbar {
+  background: #fff;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+  padding: 1rem 0;
+  z-index: 1000;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #e63946 !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.navbar-brand img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.nav-link {
+  font-weight: 600;
+  color: #555 !important;
+  position: relative;
+  padding: 0.5rem 1rem !important;
+  transition: all 0.3s;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: #e63946 !important;
+}
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 3px;
+  background: #e63946;
+  border-radius: 2px;
+}
+
+/* Mobile Menu */
+.navbar-toggler {
+  border: none;
+  padding: 0.25rem 0.5rem;
+}
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+/* ====================== BUTTONS ====================== */
+.btn {
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-dark {
+  background: #2c2c2c;
+  color: white;
+  border: none;
+}
+.btn-dark:hover {
+  background: #e63946;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(230, 57, 70, 0.3);
+}
+
+.btn-success {
+  background: #25D366;
+  border: none;
+}
+.btn-success:hover {
+  background: #128C7E;
+  transform: translateY(-2px);
+}
+
+.btn-outline-secondary {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ddd;
+  color: #555;
+  font-weight: bold;
+  border-radius: 8px;
+}
+.btn-outline-secondary:hover {
+  background: #e63946;
+  color: white;
+  border-color: #e63946;
+}
+
+.payment-btn {
+  transition: all 0.3s ease;
+}
+.payment-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+}
+.payment-btn.btn-success {
+  border: none !important;
+}
+
+.cart-item-wrapper {
+  position: relative;
+}
+
+.cart-remove-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  color: #dc3545 !important;
+  cursor: pointer;
+  background: none;
+  border: none;
+}

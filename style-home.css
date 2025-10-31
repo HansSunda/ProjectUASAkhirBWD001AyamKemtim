@@ -1,0 +1,129 @@
+/* style-home.css */
+* {
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #fffaf7;
+}
+
+/* Logo Text */
+.logo-text h1 {
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+.logo-text p {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+}
+
+/* Nav Active State */
+nav a.active,
+nav a:hover {
+  color: #e63946 !important;
+}
+
+/* Hero Section */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* Food Plate */
+.food-plate img {
+  max-width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  transform: rotate(-5deg);
+  transition: transform 0.3s ease;
+}
+.food-plate:hover img {
+  transform: rotate(-3deg) scale(1.02);
+}
+
+/* Sambal Flying (dekorasi) */
+.sambal-fly {
+  position: absolute;
+  width: 80px;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%) rotate(20deg);
+  animation: float 3s infinite ease-in-out;
+}
+@keyframes float {
+  0%, 100% { transform: translateX(-50%) rotate(20deg) translateY(0); }
+  50% { transform: translateX(-50%) rotate(20deg) translateY(-15px); }
+}
+
+/* Featured Text */
+.featured-text p {
+  letter-spacing: 2px;
+}
+.display-3 {
+  line-height: 1.1;
+}
+.handwriting {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #e63946;
+  font-size: 3.2rem;
+}
+
+/* Topping Section */
+.topping-section {
+  background: #e63946;
+  color: white;
+}
+.topping-img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border: 3px solid white;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .hero-section {
+    min-height: auto;
+    padding: 60px 0;
+  }
+  .food-plate img {
+    transform: rotate(0);
+    max-width: 80%;
+  }
+  .display-3 {
+    font-size: 2.5rem !important;
+  }
+  .handwriting {
+    font-size: 2.2rem;
+  }
+  .topping-section {
+    text-align: center;
+  }
+  .topping-section .d-flex {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .logo-text h1 {
+    font-size: 1.5rem;
+  }
+  .sambal-fly {
+    width: 60px;
+    top: -20px;
+  }
+}
+
+.btn-danger {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-danger:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0.5rem 1rem rgba(220, 53, 69, 0.3);
+}

@@ -1,0 +1,111 @@
+/* style-detail.css - khusus halaman detail menu */
+
+/* Reset & Font */
+* {
+  font-family: 'Poppins', sans-serif;
+}
+body {
+  background: #fafafa;
+  color: #333;
+}
+
+/* Navbar (sama di semua halaman) */
+.navbar {
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.nav-link {
+  font-weight: 600;
+  color: #555 !important;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: #e63946 !important;
+}
+
+/* Detail Section */
+section.container {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+/* Gambar Utama */
+img[alt] {
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+img:hover {
+  transform: scale(1.02);
+}
+
+/* Judul & Deskripsi */
+.display-5 {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+.lead {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #555;
+}
+
+/* Harga */
+#total-price {
+  font-size: 1.8rem;
+  color: #e63946;
+  font-weight: 700;
+}
+
+/* Tombol Jumlah */
+.btn-outline-secondary {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ddd;
+  color: #555;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+.btn-outline-secondary:hover {
+  background: #e63946;
+  color: white;
+  border-color: #e63946;
+}
+
+/* Tombol Order Now */
+.btn-dark {
+  background: #2c2c2c;
+  border: none;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 0.75rem 2rem;
+  transition: all 0.3s;
+}
+.btn-dark:hover {
+  background: #e63946;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(230, 57, 70, 0.3);
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  .display-5 {
+    font-size: 2rem;
+  }
+  #total-price {
+    font-size: 1.5rem;
+  }
+  .btn-dark {
+    width: 100%;
+  }
+  .row.align-items-center {
+    text-align: center;
+  }
+  img[style*="max-height"] {
+    max-height: 350px;
+  }
+}

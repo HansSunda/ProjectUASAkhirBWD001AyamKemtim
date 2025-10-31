@@ -1,0 +1,109 @@
+/* style-about.css */
+* {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Nav Active State */
+nav a.active,
+nav a:hover {
+  color: #e63946 !important;
+}
+
+body {
+  background: #fffaf7;
+  color: #333;
+}
+
+/* Logo About */
+.logo-about h1 {
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+.logo-about p {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+}
+
+/* Judul Utama */
+.display-5 {
+  line-height: 1.2;
+  letter-spacing: 1px;
+}
+
+/* Paragraf Lead */
+.lead {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+/* Titik-titik dekorasi */
+.dots {
+  font-size: 1.5rem;
+  color: #aaa;
+  letter-spacing: 8px;
+}
+
+/* Kotak Alamat */
+.address-box {
+  background: #fff;
+  border: 2px solid #f0f0f0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.address-box strong {
+  color: #e63946;
+}
+
+/* Kontak Info */
+.contact-info a {
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+.contact-info a:hover {
+  color: #e63946 !important;
+}
+.contact-info i {
+  font-size: 1.2rem;
+}
+
+/* Lingkaran Dekorasi (seperti di PDF) */
+.about-section::before,
+.about-section::after {
+  content: '';
+  position: absolute;
+  border: 2px solid #fad4c0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+.about-section::before {
+  width: 500px;
+  height: 500px;
+  top: -100px;
+  right: -150px;
+}
+.about-section::after {
+  width: 400px;
+  height: 400px;
+  bottom: -80px;
+  left: -120px;
+  border-color: #f9e4d8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .display-5 {
+    font-size: 2rem;
+  }
+  .lead {
+    font-size: 1rem;
+  }
+  .contact-info {
+    flex-direction: column;
+    text-align: center;
+  }
+  .about-section::before,
+  .about-section::after {
+    display: none;
+  }
+}

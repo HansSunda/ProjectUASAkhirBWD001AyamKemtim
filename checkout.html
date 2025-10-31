@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout - Ayam Penyet Kemang Timur</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-light">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-danger d-flex align-items-center" href="about.html">
+        <img src="assets/logoayampolos.png" alt="Logo Ayam Penyet" width="40" class="me-2"> AYAM PENYET
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="home.html">HOME</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">MENU</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">ABOUT US</a></li>
+          <li class="nav-item">
+            <a class="nav-link position-relative" href="cart.html">
+              KERANJANG
+              <span id="cart-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" 
+                    style="font-size: 0.65rem; display: none;">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CHECKOUT FULL SCREEN -->
+  <main class="container-fluid py-5 px-4 px-md-5">
+    <h1 class="text-center display-4 fw-bold mb-5 text-danger">KONFIRMASI PESANAN</h1>
+    
+    <div class="row g-4 gx-lg-5">
+      
+      <!-- KERANJANG -->
+      <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title fw-bold mb-4 text-dark">Pesanan Anda</h5>
+            <div id="cart-items"></div>
+            <hr class="my-4">
+            <div class="d-flex justify-content-between fw-bold fs-5">
+              <span>Subtotal:</span>
+              <span id="total-amount">Rp 0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PEMBAYARAN -->
+        <div class="card border-0 shadow-sm mt-4">
+          <div class="card-body">
+            <h5 class="card-title fw-bold mb-3">Pilih Metode Pembayaran</h5>
+            <div class="row g-3">
+              <div class="col-4">
+                <button type="button" class="btn w-100 p-3 border rounded shadow-sm payment-btn" data-method="cash" data-fee="0">
+                  <i class="bi bi-cash fs-3 text-success"></i>
+                  <div class="mt-2 fw-bold">CASH</div>
+                  <small class="text-muted">Bayar di tempat</small>
+                </button>
+              </div>
+              <div class="col-4">
+                <button type="button" class="btn w-100 p-3 border rounded shadow-sm payment-btn" data-method="transfer" data-fee="1000  ">
+                  <i class="bi bi-bank fs-3 text-primary"></i>
+                  <div class="mt-2 fw-bold">TRANSFER</div>
+                  <small class="text-muted">+Rp 1.000</small>
+                </button>
+              </div>
+              <div class="col-4">
+                <button type="button" class="btn w-100 p-3 border rounded shadow-sm payment-btn" data-method="qris" data-fee="0">
+                  <i class="bi bi-qr-code-scan fs-3 text-danger"></i>
+                  <div class="mt-2 fw-bold">QRIS</div>
+                  <small class="text-muted">Rp 0</small>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOTAL AKHIR -->
+        <div class="card border-0 shadow-sm mt-4 bg-light">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center fw-bold fs-4">
+              <span>Total Akhir:</span>
+              <span id="final-total" class="text-danger">Rp 0</span>
+            </div>
+            <small class="text-muted d-block mt-2" id="fee-info">Tanpa biaya tambahan</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM + ONGKIR -->
+      <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title fw-bold mb-4 text-dark">Informasi Pengiriman</h5>
+            <form id="checkout-form">
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Nama Lengkap</label>
+                <input type="text" class="form-control" id="nama" placeholder="Masukkan nama lengkap" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Nomor WhatsApp</label>
+                <input type="tel" class="form-control" id="wa" placeholder="08123456789" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Alamat Lengkap</label>
+                <textarea class="form-control" id="alamat" rows="2" placeholder="Jalan, RT/RW" required></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Kelurahan / Kecamatan</label>
+                <select class="form-select" id="kelurahan" onchange="calculateOngkir()" required>
+                  <option value="" disabled selected>Pilih Kelurahan</option>
+                  <option value="pejaten barat">Pejaten Barat</option>
+                  <option value="pejaten timur">Pejaten Timur</option>
+                  <option value="ps minggu">Pasar Minggu</option>
+                  <option value="pancoran">Pancoran</option>
+                  <option value="tebet">Tebet</option>
+                  <option value="setiabudi">Setiabudi</option>
+                  <option value="cilandak">Cilandak</option>
+                  <option value="jagakarsa">Jagakarsa</option>
+                  <option value="ragunan">Ragunan</option>
+                  <option value="kemang">Kemang</option>
+                  <option value="mampang">Mampang Prapatan</option>
+                  <option value="kuningan">Kuningan</option>
+                  <option value="blok m">Blok M</option>
+                  <option value="Cibinong">Cibinong</option>
+                </select>
+                <small class="text-muted d-block mt-1">
+                  Ongkir: <strong id="ongkir-display" class="text-danger">Rp 0</strong>
+                </small>
+              </div>
+              
+              <!-- Form Catatan untuk penjual" -->
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Catatan untuk Penjual (Opsional)</label>
+                <textarea class="form-control" id="catatan" rows="3" 
+                          placeholder="Contoh: Tanpa bawang, pedas sedang, bungkus terpisah, dll."></textarea>
+              </div>
+
+              <button type="button" onclick="sendToWhatsApp()" 
+                      class="btn btn-success btn-lg w-100 d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-whatsapp"></i> KIRIM KE WHATSAPP
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER - Taruh di akhir <body> semua halaman -->
+<footer class="bg-dark text-white py-5 mt-5">
+  <div class="container">
+    <div class="row g-4">
+      
+      <!-- LOGO & ALAMAT -->
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center mb-3">
+          <img src="assets/logoayampolos.png" alt="Logo" width="40" class="me-2">
+          <h5 class="fw-bold mb-0">AYAM PENYET</h5>
+        </div>
+        <p class="small text-white-50 mb-2">
+          Jl. Kemang Timur No. 5, Jakarta Selatan
+        </p>
+        <p class="small text-white-50 mb-0">
+          Buka: 10:00 - 22:00 WIB
+        </p>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div class="col-lg-2 col-md-6">
+        <h6 class="fw-bold mb-3">MENU</h6>
+        <ul class="list-unstyled small">
+          <li><a href="home.html" class="text-white-50 text-decoration-none hover-text-white">Home</a></li>
+          <li><a href="menu.html" class="text-white-50 text-decoration-none hover-text-white">Menu</a></li>
+          <li><a href="about.html" class="text-white-50 text-decoration-none hover-text-white">About Us</a></li>
+          <li><a href="cart.html" class="text-white-50 text-decoration-none hover-text-white">Keranjang</a></li>
+        </ul>
+      </div>
+
+      <!-- KONTAK -->
+      <div class="col-lg-3 col-md-6">
+        <h6 class="fw-bold mb-3">HUBUNGI KAMI</h6>
+        <p class="small mb-1">
+          <i class="bi bi-telephone-fill me-2"></i> 0812-8763-0751
+        </p>
+        <p class="small mb-1">
+          <i class="bi bi-envelope-fill me-2"></i> ayampenyetkemangtimur@gmail.com
+        </p>
+        <div class="d-flex gap-3 mt-3">
+          <a href="#" class="text-white fs-5 hover-scale"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-white fs-5 hover-scale"><i class="bi bi-facebook"></i></a>
+          <a href="https://wa.me/6289687897055" class="text-white fs-5 hover-scale"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- MAPS -->
+      <div class="col-lg-3">
+        <h6 class="fw-bold mb-3">LOKASI</h6>
+        <div class="ratio ratio-16x9">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.121!2d106.811!3d-6.255!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTUnMTguMCJTIDEwNsKwNDgnNDIuNiJF!5e0!3m2!1sen!2sid!4v1234567890" 
+            style="border:0; border-radius: 8px;" 
+            allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-4 border-secondary">
+
+    <!-- COPYRIGHT + CREDIT -->
+    <div class="text-center small">
+      <p class="mb-0 text-white-50">
+        © 2025 Ayam Penyet Kemang Timur. All rights reserved.
+      </p>
+      <p class="mb-0 text-white-50 mt-1">
+        <strong>Web Created By:</strong> 
+        Aguini • Aldhie • Hanif • Jiane • Mazaya • Kintharasya
+      </p>
+    </div>
+  </div>
+</footer>
+
+  <!-- SCRIPT -->
+  <script src="cart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+// FIX PAYMENT BUTTON
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".payment-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const method = btn.getAttribute("data-method");
+      const fee = Number(btn.getAttribute("data-fee")) || 0;
+      window.selectPayment(method, fee);
+    });
+  });
+});
+</script>
+</body>
+</html>
